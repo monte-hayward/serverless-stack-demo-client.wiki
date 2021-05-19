@@ -28,7 +28,10 @@ Once the value of the filter input is empty string, the entire data set of 0..n 
 
 ### b. Find and replace
 
-TBD
+Replace (update operations) are performed in Modal context.
+The modal serves to warn the user -- you are about to change all your Notes.
+It also is intended to keep the user out of edit mode while the "batch" is running.
+All sorts of undefined behavior could occur if the user and add the programmatic edit queue try to update data concurrently.
 
 ### c. Loading indicator
 
@@ -52,6 +55,13 @@ A better solution would include a FE architectural design for sharing state. If 
 3. Once the API and UI fix list retrieval and display, the Filter feature will become troublesome as implemented. It would operate only on the subset of data that are present client-side. The resulting behavior would be misleading.
 
 
+## Toward Phase II
+
+This changes takes Scratch, previously a casual and simple text and attachment app, toward much greater complexity.
+Apple MacOs Notes.app, while much more elaborate than Scratch, has no Find and Replace All functionality.
+To do it well requires a much more elaborate user interface, like an IDE (e.g. Idea.app) or text editor (e.g. Sublime).
+Notes.app does provide a Find and Replace within the context of a single Note.
+Imo, find & replace should be removed from Scratch, or be restricted to a single Note.
 
 
 
